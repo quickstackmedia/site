@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickStack Media — AI Agent VPS Sizer, 12-Month TCO Calculator & Production Packs (2026)</title>
+  <meta name="description" content="Interactive 2026 AI Agent VPS Sizer and 12-month TCO calculator comparing Hostinger KVM 4 & KVM 8 vs n8n Cloud Pro and Make Pro, plus downloadable DevOps Production Packs." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #121826;
+      --panel-2: #192234;
+      --border: #263248;
+      --text: #e6edf7;
+      --muted: #9aa8bf;
+      --accent: #6d5dfc;
+      --accent-2: #ff6d5a;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: #9b92ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: #fff;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(109, 93, 252, 0.14); border: 1px solid rgba(109, 93, 252, 0.4);
+      color: #c4beff; font-size: 0.82rem; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.15; margin: 0 auto 14px; max-width: 860px; }
+    .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto 24px; font-size: 1.04rem; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 9px; font-weight: 600; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #5a49f0; text-decoration: none; }
+    .btn-coral { background: var(--accent-2); color: #fff; }
+    .btn-coral:hover { background: #e85b48; text-decoration: none; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: #4b5d80; background: var(--panel); text-decoration: none; }
+
+    section { padding: 34px 0; }
+    .section-title { font-size: 1.55rem; margin: 0 0 8px; }
+    .section-sub { color: var(--muted); margin: 0 0 22px; font-size: 0.96rem; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+    @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    .field label span { color: #c4beff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.94rem;
+    }
+    input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 12px; font-size: 0.9rem;
+    }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+    .verdict-box {
+      background: linear-gradient(135deg, rgba(109, 93, 252, 0.16), rgba(34, 197, 94, 0.1));
+      border: 1px solid rgba(109, 93, 252, 0.45);
+      border-radius: 10px; padding: 16px; margin-bottom: 16px;
+    }
+    .verdict-tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #86efac; font-weight: 700; }
+    .verdict-tier { font-size: 1.3rem; font-weight: 800; margin: 4px 0; }
+    .verdict-specs { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+    .coupon-banner {
+      display: none; margin-top: 10px; padding: 8px 12px; border-radius: 7px;
+      background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 0.85rem; color: #bbf7d0;
+    }
+
+    .tco-rows { display: grid; gap: 10px; margin-bottom: 16px; }
+    .tco-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 14px; background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .tco-row.winner { border-color: rgba(34, 197, 94, 0.65); }
+    .tco-name { font-weight: 700; font-size: 0.95rem; }
+    .tco-meta { font-size: 0.82rem; color: var(--muted); }
+    .tco-price { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tco-yr { font-size: 1.12rem; font-weight: 800; color: var(--text); }
+    .tco-mo { font-size: 0.8rem; color: var(--muted); }
+    .savings-pill {
+      padding: 10px 14px; border-radius: 8px; background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac;
+      font-weight: 600; font-size: 0.9rem; margin-bottom: 14px;
+    }
+    .note-box { font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+
+    .pack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    @media (max-width: 780px) { .pack-grid { grid-template-columns: 1fr; } }
+    .pack-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column;
+    }
+    .pack-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(109, 93, 252, 0.35); }
+    .pack-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+    .pack-price { font-size: 2rem; font-weight: 800; }
+    .pack-price span { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .pack-list { list-style: none; padding: 0; margin: 14px 0 22px; display: grid; gap: 9px; font-size: 0.92rem; color: #d6e0f0; }
+    .pack-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    .pack-foot { margin-top: auto; }
+    .delivery-note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; text-align: center; }
+
+    .legal-grid { display: grid; gap: 12px; }
+    details.legal {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+    }
+    details.legal summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; list-style: none; display: flex; justify-content: space-between; }
+    details.legal summary::after { content: "+"; color: var(--muted); }
+    details.legal[open] summary::after { content: "−"; }
+    details.legal .legal-body { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+    details.legal .legal-body p { margin: 8px 0; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 42px; margin-top: 24px;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .footer-flex { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 7, 14, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      max-width: 480px; width: 100%; padding: 24px;
+    }
+    .modal h3 { margin: 0 0 8px; }
+    .modal p { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot">QS</span>
+        <span>QuickStack Media</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculator">VPS Sizer &amp; TCO</a>
+        <a href="#packs">Production Packs ($39/$49)</a>
+        <a href="https://github.com/quickstackmedia/ai-agent-vps-blueprints" target="_blank" rel="noopener">Free GitHub Repo</a>
+        <a href="https://dev.to/quickstackmedia" target="_blank" rel="noopener">Benchmarks</a>
+        <a href="#policies">Policies &amp; Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge">Updated Dec 2026 • Verified Late-2026 Vendor Pricing</div>
+      <h1>24/7 AI Agent VPS Sizer &amp; 12-Month TCO Calculator</h1>
+      <p class="subtitle">
+        Size CPU-only Linux KVM VPS infrastructure for <strong>Claude Code</strong>, <strong>Codex CLI</strong>, <strong>OpenClaw</strong>, <strong>Hermes Agent</strong>, and <strong>n8n Queue Mode</strong>—and compare 12-month costs against n8n Cloud Pro and Make Pro.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculator">Run VPS Sizer</a>
+        <a class="btn btn-coral" href="#packs">Get Production Deployment Packs</a>
+        <a class="btn btn-outline" href="https://github.com/quickstackmedia/ai-agent-vps-blueprints" target="_blank" rel="noopener">View Free Starter Blueprints on GitHub</a>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <h2 class="section-title">Interactive VPS Sizer &amp; 12-Month TCO Model</h2>
+      <p class="section-sub">Modeled production benchmark using late-2026 published pricing (Hostinger 24-mo US KVM promo + renewal disclosure, n8n Cloud EUR @ ~1.06 USD, Make Pro 12-mo annual credit pooling).</p>
+
+      <div class="calc-grid">
+        <div class="card">
+          <div class="field">
+            <label for="stackType">Primary AI Agent / Automation Workload</label>
+            <select id="stackType">
+              <option value="claude">Claude Code CLI (24/7 Sandboxed Dev Container)</option>
+              <option value="n8n">n8n Community Edition (Queue Mode: Redis + Postgres)</option>
+              <option value="codex">OpenAI Codex CLI (Automated PR Workers)</option>
+              <option value="openclaw">OpenClaw Self-Hosted (Docker Sandbox)</option>
+              <option value="managed_openclaw">Managed OpenClaw Hosting</option>
+              <option value="hermes">Hermes Agent Docker (Persistent Tool Execution)</option>
+              <option value="deepseek">DeepSeek Harness (CPU-Only Hybrid Orchestrator)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="agentCount">Concurrent 24/7 Agents / Worker Replicas <span id="agentCountVal">2</span></label>
+            <input type="range" id="agentCount" min="1" max="6" step="1" value="2" />
+          </div>
+
+          <div class="field">
+            <label for="monthlyRuns">Monthly 5-Node Workflow Executions <span id="monthlyRunsVal">50,000 / mo</span></label>
+            <input type="range" id="monthlyRuns" min="5000" max="150000" step="5000" value="50000" />
+          </div>
+
+          <div class="field">
+            <label for="opsHours">Self-Hosted Ops Maintenance (hrs/mo @ $75/hr) <span id="opsHoursVal">0 hrs ($0/mo)</span></label>
+            <input type="range" id="opsHours" min="0" max="5" step="0.5" value="0" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Include Local <code>pgvector</code> RAG Index (+$25/mo external DB on SaaS)</span>
+            <input type="checkbox" id="ragToggle" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>Compare Using Post-Renewal KVM Rates (Year 3+)</span>
+            <input type="checkbox" id="renewalToggle" />
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="verdict-box">
+            <div class="verdict-tag">Recommended Hardware Allocation</div>
+            <div class="verdict-tier" id="recTier">Hostinger KVM 8 (8 vCPU • 32 GB RAM • 400 GB NVMe)</div>
+            <p class="verdict-specs" id="recReason">Multi-agent concurrency + local pgvector benefits from 32 GB RAM headroom and zero swap thrashing.</p>
+            <a class="btn btn-primary" id="hostingerCta" href="https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=calculator&url_id=6266" target="_blank" rel="noopener sponsored">
+              Deploy Recommended Stack on Hostinger KVM &rarr;
+            </a>
+            <div class="coupon-banner" id="couponBanner"></div>
+          </div>
+
+          <div class="savings-pill" id="savingsSummary">Saves $1,525/yr vs n8n Cloud Pro and $4,176/yr vs Make Pro (infra-only).</div>
+
+          <div class="tco-rows">
+            <div class="tco-row winner" id="rowSelf">
+              <div>
+                <div class="tco-name" id="selfLabel">Self-Hosted on Hostinger KVM 8</div>
+                <div class="tco-meta" id="selfMeta">24-mo promo $25.99/mo (renews $49.99/mo) + $0 local pgvector</div>
+              </div>
+              <div class="tco-price">
+                <div class="tco-yr" id="selfYr">$312/yr</div>
+                <div class="tco-mo" id="selfMo">$25.99/mo</div>
+              </div>
+            </div>
+
+            <div class="tco-row" id="rowN8n">
+              <div>
+                <div class="tco-name">n8n Cloud Pro (Annual)</div>
+                <div class="tco-meta" id="n8nMeta">50K tier €1,450/yr (~$1,537/yr) + $300/yr managed pgvector</div>
+              </div>
+              <div class="tco-price">
+                <div class="tco-yr" id="n8nYr">$1,837/yr</div>
+                <div class="tco-mo" id="n8nMo">$153.08/mo</div>
+              </div>
+            </div>
+
+            <div class="tco-row" id="rowMake">
+              <div>
+                <div class="tco-name">Make Pro (Annual Credit Pooling)</div>
+                <div class="tco-meta" id="makeMeta">250k credits/mo (5 nodes) &rarr; Pro 300k ($349/mo) + $300/yr pgvector</div>
+              </div>
+              <div class="tco-price">
+                <div class="tco-yr" id="makeYr">$4,488/yr</div>
+                <div class="tco-mo" id="makeMo">$374.00/mo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <strong>API Token Note (Dec 2026):</strong> External LLM inference is identical across all three stacks. OpenAI retires <code>gpt-4o-mini</code> &amp; <code>gpt-4.1</code> on Jan 14, 2027—budget ~$0.10/1M input &amp; $0.50/1M output on <code>gpt-6-luna</code> (50k runs ≈ $15–$35/mo).<br />
+            <em>Affiliate Disclosure: Hostinger links above are affiliate links. QuickStack Media may earn a commission at no extra cost to you.</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packs">
+      <h2 class="section-title">Production Deployment Packs (One-Time Digital Download)</h2>
+      <p class="section-sub">Skip 15+ hours of Docker networking, firewall hardening, and backup scripting. Original, verified DevOps configuration bundles delivered as instant ZIP downloads via Dodo Payments (Merchant of Record).</p>
+
+      <div class="pack-grid">
+        <div class="pack-card">
+          <div class="pack-head">
+            <h3 style="margin:0;">Solo Engineer Production Pack</h3>
+            <div class="pack-price">$39 <span>USD one-time</span></div>
+          </div>
+          <p style="color:var(--muted); margin:0; font-size:0.92rem;">Hardened single-node KVM 4 deployment kit for solo builders and indie developers running 24/7 AI coding agents + n8n Queue Mode.</p>
+          <ul class="pack-list">
+            <li>Hardened <code>docker-compose.yml</code> (n8n main + webhook + 2 workers + Redis <code>noeviction</code> + PostgreSQL 16 <code>pgvector</code>)</li>
+            <li>Non-root Claude Code &amp; Codex CLI <code>.devcontainer</code> + dual-stack IPv4/IPv6 <code>iptables</code> egress allowlist firewall</li>
+            <li>Automated encrypted <code>pg_dump</code> backup &amp; restore shell scripts targeting Cloudflare R2 / S3</li>
+            <li>Caddy reverse-proxy TLS config + Redis queue depth (<code>bull:jobs:wait</code>) health-check alert script</li>
+            <li>OpenAI Jan 14, 2027 migration checklist (<code>gpt-4o-mini</code> &rarr; <code>gpt-6-luna</code>) + 3 production n8n workflow JSONs</li>
+          </ul>
+          <div class="pack-foot">
+            <button class="btn btn-outline" style="width:100%;" data-pack="solo">Buy Solo Pack — $39</button>
+            <div class="delivery-note">Instant digital ZIP download • Lifetime updates for v1.x • 7-day refund policy</div>
+          </div>
+        </div>
+
+        <div class="pack-card featured">
+          <div class="pack-head">
+            <h3 style="margin:0;">Agency &amp; Team Multi-Agent Pack</h3>
+            <div class="pack-price">$49 <span>USD one-time</span></div>
+          </div>
+          <p style="color:var(--muted); margin:0; font-size:0.92rem;">Everything in Solo plus multi-agent KVM 8 isolation blueprints, n8n SUL client-owned provisioning templates, and 5 production AI workflow JSONs.</p>
+          <ul class="pack-list">
+            <li><strong>Everything in the $39 Solo Engineer Pack</strong> plus commercial client-deployment rights</li>
+            <li>Multi-Agent <strong>KVM 8 (32 GB RAM)</strong> co-location stack: Claude Code + Codex CLI + Hermes Agent + n8n + local <code>pgvector</code></li>
+            <li>Tailscale zero-trust SSH + UFW hardening bootstrap script for client-owned VPS handoffs (n8n SUL compliant)</li>
+            <li>5 production n8n JSON templates (OpenAI Agent Builder migration, Clearbit enrichment replacement, HTTP 429 retry-backoff wrapper, RAG citation verifier, Slack/Telegram queue alerts)</li>
+            <li>Client-handoff runbook &amp; monthly patching SOP (Markdown + ready-to-edit checklist)</li>
+          </ul>
+          <div class="pack-foot">
+            <button class="btn btn-primary" style="width:100%;" data-pack="agency">Buy Agency Pack — $49</button>
+            <div class="delivery-note">Instant digital ZIP download • Commercial client handoff license • 7-day refund policy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies">
+      <h2 class="section-title">Legal Policies, Delivery Terms &amp; Support</h2>
+      <p class="section-sub">QuickStack Media is operated by Vibhu Sharma (Individual / Sole Proprietor, India). All payments, global sales taxes/VAT, and digital delivery are processed securely by Dodo Payments as Merchant of Record.</p>
+
+      <div class="legal-grid">
+        <details class="legal" id="terms" open>
+          <summary>Terms of Service &amp; Digital License</summary>
+          <div class="legal-body">
+            <p><strong>1. Scope &amp; Delivery:</strong> QuickStack Media sells downloadable digital developer configuration packs (Docker Compose stacks, Dev Container definitions, shell scripts, n8n workflow JSON files, and technical runbooks). No physical goods are shipped. Upon successful payment through our Merchant of Record (Dodo Payments), you receive an instant download link via email and the Dodo customer portal.</p>
+            <p><strong>2. License Grant:</strong> The <em>Solo Engineer Production Pack ($39)</em> grants a non-exclusive, perpetual license for one individual to deploy on unlimited personal or internal company servers. The <em>Agency &amp; Team Pack ($49)</em> additionally permits deploying configured infrastructure for paying agency clients. Redistribution, reselling, or republishing the raw pack ZIP or templates as a competing commercial product is prohibited.</p>
+            <p><strong>3. Third-Party Infrastructure:</strong> Buyers are responsible for their own VPS hosting accounts, API keys, and compliance with upstream software licenses (including n8n's Sustainable Use License and OpenAI/Anthropic API terms). All software configurations are provided "as-is" without warranty of uninterrupted uptime.</p>
+          </div>
+        </details>
+
+        <details class="legal" id="refund">
+          <summary>Refund Policy (7-Day Guarantee)</summary>
+          <div class="legal-body">
+            <p><strong>7-Day Refund Window:</strong> In accordance with Dodo Payments Buyer Terms and refund guidelines, you may request a full refund within <strong>7 calendar days</strong> of purchase if any configuration, script, or workflow template in your QuickStack Production Pack is materially defective, fails to operate as documented on a standard Ubuntu 22.04/24.04 Linux KVM VPS, and our support team cannot resolve the issue within 48 hours.</p>
+            <p><strong>How to Request a Refund:</strong> Email <a href="mailto:vibhusharma71135+quickstack@gmail.com">vibhusharma71135+quickstack@gmail.com</a> within 7 days with your Dodo Payments order ID, the email address used at checkout, and a brief note on the issue encountered. Approved refunds are processed back to your original payment method via Dodo Payments within 5–10 business days. Requests showing evidence of abuse or unauthorized redistribution may be declined under Dodo Payments Buyer Terms.</p>
+          </div>
+        </details>
+
+        <details class="legal" id="privacy">
+          <summary>Privacy Policy</summary>
+          <div class="legal-body">
+            <p><strong>Zero Tracking on This Calculator:</strong> The QuickStack VPS Sizer &amp; TCO Calculator runs 100% locally in your browser using client-side JavaScript. We do not collect, store, or sell your slider inputs, server specs, or browsing history.</p>
+            <p><strong>Checkout &amp; Support Data:</strong> When you purchase a Production Pack, payment details (card/UPI/billing address/tax ID) are collected and processed exclusively by <strong>Dodo Payments</strong> under their privacy policy and PCI-DSS controls. QuickStack Media only receives your name, email address, and order confirmation strictly to deliver product updates and answer technical support emails sent to <a href="mailto:vibhusharma71135+quickstack@gmail.com">vibhusharma71135+quickstack@gmail.com</a>. You may request deletion of your support correspondence at any time by emailing us.</p>
+          </div>
+        </details>
+
+        <details class="legal" id="contact">
+          <summary>Merchant Contact &amp; Technical Support</summary>
+          <div class="legal-body">
+            <p><strong>Business Name:</strong> QuickStack Media (Proprietor: Vibhu Sharma)</p>
+            <p><strong>Support &amp; Billing Email:</strong> <a href="mailto:vibhusharma71135+quickstack@gmail.com">vibhusharma71135+quickstack@gmail.com</a> (response SLA: within 24–48 business hours, Mon–Fri IST)</p>
+            <p><strong>Public Engineering Hubs:</strong> <a href="https://github.com/quickstackmedia/ai-agent-vps-blueprints" target="_blank" rel="noopener">GitHub</a> • <a href="https://dev.to/quickstackmedia" target="_blank" rel="noopener">DEV.to</a> • <a href="https://medium.com/@quickstackmedia" target="_blank" rel="noopener">Medium</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>&copy; 2026 QuickStack Media (Vibhu Sharma). All rights reserved.</div>
+      <div>
+        <a href="#terms">Terms</a> &middot;
+        <a href="#refund">7-Day Refund Policy</a> &middot;
+        <a href="#privacy">Privacy</a> &middot;
+        <a href="mailto:vibhusharma71135+quickstack@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Production Pack Checkout</h3>
+      <p id="modalBody">Dodo Payments Merchant-of-Record instant checkout is finalizing verification. Email us for priority invoice &amp; instant ZIP access, or grab the free starter blueprints on GitHub right now.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="closeModalBtn">Close</button>
+        <a class="btn btn-primary" id="modalMailBtn" href="mailto:vibhusharma71135+quickstack@gmail.com?subject=QuickStack%20Production%20Pack%20Order">Request Direct Checkout Link</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === 1-LINE LIVE SWITCHES (Update after Step 4c Dodo approval & Mantas coupon confirmation) ===
+    const LIVE_CONFIG = {
+      DODO_SOLO_URL: "",     // Paste live Dodo Payments $39 checkout URL here after Step 4c
+      DODO_AGENCY_URL: "",   // Paste live Dodo Payments $49 checkout URL here after Step 4c
+      HOSTINGER_COUPON: ""   // Set to "QUICKSTACK10" ONLY after AM Mantas confirms approval
+    };
+
+    const HOSTINGER_PRESETS = {
+      claude:           { label: "Deploy Claude Code on Hostinger",          urlId: "6266" },
+      n8n:              { label: "Deploy n8n Queue Mode on Hostinger",       urlId: "4653" },
+      codex:            { label: "Deploy Codex CLI on Hostinger",            urlId: "6417" },
+      openclaw:         { label: "Deploy OpenClaw on Hostinger",             urlId: "5780" },
+      managed_openclaw: { label: "Deploy Managed OpenClaw on Hostinger",     urlId: "6709" },
+      hermes:           { label: "Deploy Hermes Agent Docker on Hostinger",  urlId: "6126" },
+      deepseek:         { label: "Deploy DeepSeek Harness on Hostinger",     urlId: "6838" }
+    };
+
+    const els = {
+      stackType: document.getElementById("stackType"),
+      agentCount: document.getElementById("agentCount"),
+      agentCountVal: document.getElementById("agentCountVal"),
+      monthlyRuns: document.getElementById("monthlyRuns"),
+      monthlyRunsVal: document.getElementById("monthlyRunsVal"),
+      opsHours: document.getElementById("opsHours"),
+      opsHoursVal: document.getElementById("opsHoursVal"),
+      ragToggle: document.getElementById("ragToggle"),
+      renewalToggle: document.getElementById("renewalToggle"),
+      recTier: document.getElementById("recTier"),
+      recReason: document.getElementById("recReason"),
+      hostingerCta: document.getElementById("hostingerCta"),
+      couponBanner: document.getElementById("couponBanner"),
+      savingsSummary: document.getElementById("savingsSummary"),
+      selfLabel: document.getElementById("selfLabel"),
+      selfMeta: document.getElementById("selfMeta"),
+      selfYr: document.getElementById("selfYr"),
+      selfMo: document.getElementById("selfMo"),
+      n8nMeta: document.getElementById("n8nMeta"),
+      n8nYr: document.getElementById("n8nYr"),
+      n8nMo: document.getElementById("n8nMo"),
+      makeMeta: document.getElementById("makeMeta"),
+      makeYr: document.getElementById("makeYr"),
+      makeMo: document.getElementById("makeMo")
+    };
+
+    const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+    function calcN8nCloudAnnualUsd(runs) {
+      const eurToUsd = 1.06;
+      let eurYr = 0, label = "";
+      if (runs <= 10000) {
+        eurYr = 50 * 12; // €600/yr
+        label = "Pro 10K (€50/mo annual)";
+      } else if (runs <= 50000) {
+        eurYr = 1450; // €1,450/yr official 50K Pro tier
+        label = "Pro 50K (€1,450/yr annual)";
+      } else {
+        // Above 50K Pro cap: scales by extra 50K blocks or Enterprise/Business floor
+        const blocks = Math.ceil(runs / 50000);
+        eurYr = 1450 * blocks;
+        label = blocks + "x Pro 50K capacity (€" + eurYr.toLocaleString("en-US") + "/yr est.)";
+      }
+      return { usdYr: eurYr * eurToUsd, label };
+    }
+
+    function calcMakeProAnnualUsd(runs) {
+      const credits = runs * 5; // 5-node AI agent workflow = 5 active credits/run
+      let mo = 0, tierLabel = "";
+      if (credits <= 10000)       { mo = 21;  tierLabel = "Pro 10k ($21/mo)"; }
+      else if (credits <= 40000)  { mo = 60;  tierLabel = "Pro 40k ($60/mo)"; }
+      else if (credits <= 80000)  { mo = 115; tierLabel = "Pro 80k ($115/mo)"; }
+      else if (credits <= 150000) { mo = 195; tierLabel = "Pro 150k ($195/mo)"; }
+      else if (credits <= 300000) { mo = 349; tierLabel = "Pro 300k ($349/mo)"; }
+      else {
+        mo = Math.ceil(credits / 300000) * 349;
+        tierLabel = "Pro " + (Math.ceil(credits / 300000) * 300) + "k ($" + mo + "/mo)";
+      }
+      return { usdYr: mo * 12, credits, tierLabel };
+    }
+
+    function updateCalculator() {
+      const stack = els.stackType.value;
+      const agents = parseInt(els.agentCount.value, 10);
+      const runs = parseInt(els.monthlyRuns.value, 10);
+      const opsHrs = parseFloat(els.opsHours.value);
+      const rag = els.ragToggle.checked;
+      const useRenewal = els.renewalToggle.checked;
+
+      els.agentCountVal.textContent = agents + (agents === 1 ? " agent" : " agents");
+      els.monthlyRunsVal.textContent = runs.toLocaleString("en-US") + " / mo";
+      els.opsHoursVal.textContent = opsHrs + " hrs (" + fmt(opsHrs * 75) + "/mo)";
+
+      const needsKvm8 = agents >= 2 || runs >= 75000 || (stack === "hermes" && rag);
+      const tierName = needsKvm8 ? "KVM 8" : "KVM 4";
+      const tierSpecs = needsKvm8
+        ? "8 vCPU • 32 GB RAM • 400 GB NVMe"
+        : "4 vCPU • 16 GB RAM • 200 GB NVMe";
+      const promoMo = needsKvm8 ? 25.99 : 12.99;
+      const renewMo = needsKvm8 ? 49.99 : 28.99;
+      const vpsMo = useRenewal ? renewMo : promoMo;
+      const opsMo = opsHrs * 75;
+      const selfMoTotal = vpsMo + opsMo;
+      const selfYrTotal = selfMoTotal * 12;
+
+      const preset = HOSTINGER_PRESETS[stack];
+      els.recTier.textContent = "Hostinger " + tierName + " (" + tierSpecs + ")";
+      els.recReason.textContent = needsKvm8
+        ? "Recommended for " + agents + " concurrent agent/worker workloads" + (rag ? " + local pgvector RAM headroom" : "") + " with zero container OOM kills."
+        : "Ideal baseline for 1 dedicated agent or n8n Queue Mode up to 50k–70k runs/mo without paying for unused cores.";
+      els.hostingerCta.textContent = preset.label + " " + tierName + " →";
+      els.hostingerCta.href = "https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=calculator&url_id=" + preset.urlId;
+
+      if (LIVE_CONFIG.HOSTINGER_COUPON) {
+        els.couponBanner.style.display = "block";
+        els.couponBanner.textContent = "Verified Code: " + LIVE_CONFIG.HOSTINGER_COUPON + " (click the Hostinger button above first to apply 10% off at checkout).";
+      }
+
+      const ragAddonYr = rag ? 300 : 0; // $25/mo external managed pgvector for SaaS parity
+      const n8n = calcN8nCloudAnnualUsd(runs);
+      const n8nYrTotal = n8n.usdYr + ragAddonYr;
+
+      const make = calcMakeProAnnualUsd(runs);
+      const makeYrTotal = make.usdYr + ragAddonYr;
+
+      els.selfLabel.textContent = "Self-Hosted on Hostinger " + tierName;
+      els.selfMeta.textContent = (useRenewal ? "Post-renewal $" + renewMo.toFixed(2) + "/mo" : "24-mo promo $" + promoMo.toFixed(2) + "/mo (renews $" + renewMo.toFixed(2) + "/mo)")
+        + (opsHrs > 0 ? " + " + fmt(opsMo) + "/mo ops" : "") + (rag ? " + $0 local pgvector" : "");
+      els.selfYr.textContent = fmt(selfYrTotal) + "/yr";
+      els.selfMo.textContent = "$" + selfMoTotal.toFixed(2) + "/mo";
+
+      els.n8nMeta.textContent = n8n.label + (rag ? " + $300/yr external pgvector" : " • EUR converted @ 1.06");
+      els.n8nYr.textContent = fmt(n8nYrTotal) + "/yr";
+      els.n8nMo.textContent = "$" + (n8nYrTotal / 12).toFixed(2) + "/mo";
+
+      els.makeMeta.textContent = (make.credits / 1000).toLocaleString("en-US") + "k credits/mo → " + make.tierLabel + (rag ? " + $300/yr pgvector" : "");
+      els.makeYr.textContent = fmt(makeYrTotal) + "/yr";
+      els.makeMo.textContent = "$" + (makeYrTotal / 12).toFixed(2) + "/mo";
+
+      const saveN8n = n8nYrTotal - selfYrTotal;
+      const saveMake = makeYrTotal - selfYrTotal;
+      if (saveN8n > 0 && saveMake > 0) {
+        els.savingsSummary.textContent = "Self-hosting on " + tierName + " saves " + fmt(saveN8n) + "/yr vs n8n Cloud Pro and " + fmt(saveMake) + "/yr vs Make Pro.";
+      } else {
+        els.savingsSummary.textContent = "At " + opsHrs + " hrs/mo ($75/hr) ops overhead, compare SaaS convenience vs " + tierName + " (" + fmt(selfYrTotal) + "/yr total).";
+      }
+    }
+
+    ["stackType", "agentCount", "monthlyRuns", "opsHours", "ragToggle", "renewalToggle"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCalculator);
+      document.getElementById(id).addEventListener("change", updateCalculator);
+    });
+    updateCalculator();
+
+    // Production Pack Checkout Routing
+    const modal = document.getElementById("checkoutModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalMailBtn = document.getElementById("modalMailBtn");
+
+    document.querySelectorAll("[data-pack]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pack = btn.getAttribute("data-pack");
+        const url = pack === "solo" ? LIVE_CONFIG.DODO_SOLO_URL : LIVE_CONFIG.DODO_AGENCY_URL;
+        if (url) {
+          window.open(url, "_blank", "noopener");
+          return;
+        }
+        const label = pack === "solo" ? "Solo Engineer Production Pack ($39)" : "Agency & Team Multi-Agent Pack ($49)";
+        modalTitle.textContent = label;
+        modalBody.textContent = "Instant automated checkout via Dodo Payments (Merchant of Record) is currently completing onboarding verification. Email us for a direct invoice link and immediate ZIP delivery, or inspect our free starter templates on GitHub.";
+        modalMailBtn.href = "mailto:vibhusharma71135+quickstack@gmail.com?subject=" + encodeURIComponent("Order Request: " + label);
+        modal.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
