@@ -6,11 +6,13 @@
   <title>QuickStack Media — 2026 AI Agent VPS Sizer, TCO Calculators &amp; Production Packs</title>
   <meta name="description" content="Size KVM 4 vs KVM 8 VPS servers for 24/7 Claude Code, Codex CLI, n8n Queue Mode, OpenClaw, DeepSeek Harness, and Hermes Agent. Compare 12-month TCO and download production Docker packs." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QuickStack Media" />
   <meta property="og:url" content="https://site.quickstackmedia.workers.dev/" />
   <meta property="og:title" content="QuickStack Media — 2026 AI Agent VPS Sizer &amp; TCO Calculators" />
   <meta property="og:description" content="Free 12-month TCO calculators for Make vs n8n, OpenAI Jan 14, 2027 migration, and 24/7 AI agent KVM VPS sizing, plus hardened v1.0 Docker deployment packs." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="QuickStack Media — 2026 AI Agent VPS Sizer &amp; TCO Calculators" />
+  <meta name="twitter:description" content="Free 12-month TCO calculators for Make vs n8n, OpenAI Jan 14, 2027 migration, and 24/7 AI agent KVM VPS sizing, plus hardened v1.0 Docker deployment packs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -306,7 +308,7 @@ footer {
       <a href="./make-vs-n8n-calculator.html">Make vs n8n TCO</a>
       <a href="./openai-migration-estimator.html">OpenAI Migration</a>
       <a href="https://github.com/quickstackmedia/ai-agent-vps-blueprints" target="_blank" rel="noopener">GitHub Blueprints</a>
-      <a href="./index.html#packs" class="nav-cta">Production Packs ($39/$49)</a>
+      <a href="#packs" class="nav-cta">Production Packs ($39/$49)</a>
     </nav>
   </div>
 </header>
@@ -324,7 +326,7 @@ footer {
       <p><strong>Verified Partner Discount:</strong> Click our Hostinger KVM link first, then apply code <strong>QUICKSTACK10</strong> at checkout for an extra <strong>10% off</strong> 12- or 24-month VPS plans (KVM 4 drops to ~$11.69/mo; KVM 8 to ~$23.39/mo).</p>
       <div class="coupon-actions">
         <button type="button" class="code-chip" onclick="copyCoupon(this)" title="Click to copy QUICKSTACK10">QUICKSTACK10 · Copy</button>
-        <a class="btn btn-primary" href="https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=site&url_id=4653" target="_blank" rel="noopener sponsored">Claim Hostinger KVM + 10% Off &rarr;</a>
+        <a class="btn btn-primary" href="https://www.hostg.xyz/aff_c?offer_id=815&amp;aff_id=250598&amp;source=site&amp;url_id=4653" target="_blank" rel="noopener sponsored">Claim Hostinger KVM + 10% Off &rarr;</a>
       </div>
     </div>
   </section>
@@ -401,7 +403,7 @@ footer {
           <div class="kpi">
             <div class="label">Effective VPS Cost</div>
             <div class="val" id="recMonthly">$11.69/mo</div>
-            <div class="sub" id="recRenewal">24-mo promo · renews $28.99/mo</div>
+            <div class="sub" id="recRenewal">With QUICKSTACK10 · renews $28.99/mo</div>
           </div>
           <div class="kpi">
             <div class="label">12-Month Self-Hosted</div>
@@ -416,18 +418,18 @@ footer {
         </div>
 
         <div class="verdict-box" id="verdictText">
-          <strong>Sizing Verdict:</strong> Your modeled peak footprint needs ~8.5 GB RAM and 3 vCPUs. <strong>Hostinger KVM 4 (16 GB RAM)</strong> leaves comfortable headroom for Redis, pgvector, and OS page cache.
+          <strong>Sizing Verdict:</strong> Your modeled peak footprint needs ~8.0 GB RAM and 3 vCPUs. <strong>Hostinger KVM 4 (16 GB RAM)</strong> leaves comfortable headroom for Redis, pgvector, and OS page cache.
         </div>
 
         <ul class="breakdown-list">
-          <li><span>Estimated Peak RAM Footprint</span><span class="amt" id="ramFootprint">8.5 GB</span></li>
+          <li><span>Estimated Peak RAM Footprint</span><span class="amt" id="ramFootprint">8.0 GB peak (10.0 GB w/ 25% headroom)</span></li>
           <li><span>Cloud Alternative (12 Months incl. external pgvector)</span><span class="amt" id="cloud12">$1,380.00</span></li>
           <li><span>Hostinger KVM (12-Month Amortized Promo)</span><span class="amt" id="vps12Line">$140.29</span></li>
           <li><span>Year-3+ Renewal Rate (Post-24-Month Term)</span><span class="amt" id="renewalAnnual">$347.88/yr</span></li>
         </ul>
 
         <div class="btn-row">
-          <a id="deployBtn" class="btn btn-primary" style="flex:1;" href="https://www.hostg.xyz/aff_c?offer_id=815&aff_id=250598&source=site&url_id=4653" target="_blank" rel="noopener sponsored">Deploy n8n on Hostinger KVM &rarr;</a>
+          <a id="deployBtn" class="btn btn-primary" style="flex:1;" href="https://www.hostg.xyz/aff_c?offer_id=815&amp;aff_id=250598&amp;source=site&amp;url_id=4653" target="_blank" rel="noopener sponsored">Deploy n8n on Hostinger KVM &rarr;</a>
           <a class="btn btn-ghost" href="#packs">Get Docker Pack ($39/$49)</a>
         </div>
         <p class="small-note">Tip: Click the Hostinger button above first, then enter <code>QUICKSTACK10</code> at checkout to lock the extra 10% discount.</p>
@@ -448,7 +450,7 @@ footer {
       </div>
       <div class="card">
         <span class="pill green" style="margin-bottom:10px;">Workflow TCO</span>
-        <h3>Make.com vs n8n TCO Calculator</h3>
+        <h3>Make vs n8n TCO Calculator</h3>
         <p class="small-note" style="margin-bottom:14px;">Compare Make Core/Pro credits (with 0-credit routers &amp; 12-mo pooling) vs n8n Cloud Pro 50K (€1,450/yr) vs KVM 4/8.</p>
         <a class="btn btn-primary btn-full" href="./make-vs-n8n-calculator.html">Open Make vs n8n Calculator &rarr;</a>
       </div>
@@ -471,7 +473,7 @@ footer {
           <span class="pill">Single Developer · 12 Files</span>
           <span class="pill green">Instant ZIP Download</span>
         </div>
-        <h3>QuickStack AI Agent VPS Production Pack — Solo</h3>
+        <h3>QuickStack AI Agent VPS Production Pack — Solo (v1.0)</h3>
         <div class="price-tag">$39 <span>USD · one-time payment</span></div>
         <p class="small-note">Single-developer personal &amp; internal production license. Re-download anytime via Dodo Customer Portal.</p>
         <ul class="feat-list">
@@ -480,7 +482,7 @@ footer {
           <li><strong>Offsite Backups &amp; Queue Monitoring:</strong> <code>backup-postgres-r2.sh</code> (<code>pg_dump</code> + <code>gzip -t</code> check + <code>rclone</code> R2 sync &amp; restore command) plus <code>monitoring-alerts.sh</code> (readiness, <code>bull:jobs:wait</code> depth &amp; disk alerts).</li>
           <li><strong>VPS Sizing &amp; Pre-Flight Runbook:</strong> <code>vps-sizing-and-tco-checklist.md</code> tuned for Hostinger KVM 2, KVM 4 (16 GB), and KVM 8 (32 GB) deployments.</li>
         </ul>
-        <a class="btn btn-primary btn-full" href="https://checkout.dodopayments.com/buy/pdt_0NtLZ0hiXuwj4yJ3k9FUU?quantity=1&singlePage=true" target="_blank" rel="noopener">Buy Solo Pack — $39 USD &rarr;</a>
+        <a class="btn btn-primary btn-full" href="https://checkout.dodopayments.com/buy/pdt_0NtLZ0hiXuwj4yJ3k9FUU?quantity=1&amp;singlePage=true" target="_blank" rel="noopener">Buy Solo Pack — $39 USD &rarr;</a>
         <div class="trust-strip">
           <span>⚡ Instant ZIP delivery</span>
           <span>🔒 Dodo Payments MoR checkout</span>
@@ -493,7 +495,7 @@ footer {
           <span class="pill amber">Best Value · Agencies · 15 Files</span>
           <span class="pill green">Commercial Rights</span>
         </div>
-        <h3>QuickStack AI Agent VPS Production Pack — Agency</h3>
+        <h3>QuickStack AI Agent VPS Production Pack — Agency (v1.0)</h3>
         <div class="price-tag">$49 <span>USD · one-time payment</span></div>
         <p class="small-note">Commercial multi-client deployment license across unlimited client-owned VPS servers (n8n SUL-safe).</p>
         <ul class="feat-list">
@@ -502,7 +504,7 @@ footer {
           <li><strong>n8n SUL Isolation Guide:</strong> Clear architectural and licensing guardrails for keeping each client on isolated client-owned infrastructure without triggering Sustainable Use License multi-tenant risk.</li>
           <li><strong>Client Handoff SOP:</strong> Repeatable post-deployment handover checklist covering encryption key vaulting, R2 backup ownership, credential transfer, and production verification.</li>
         </ul>
-        <a class="btn btn-accent btn-full" href="https://checkout.dodopayments.com/buy/pdt_0NtLZLnUvhS1HEnssX3oN?quantity=1&singlePage=true" target="_blank" rel="noopener">Buy Agency Pack — $49 USD &rarr;</a>
+        <a class="btn btn-accent btn-full" href="https://checkout.dodopayments.com/buy/pdt_0NtLZLnUvhS1HEnssX3oN?quantity=1&amp;singlePage=true" target="_blank" rel="noopener">Buy Agency Pack — $49 USD &rarr;</a>
         <div class="trust-strip">
           <span>🏢 Unlimited client VPS deploys</span>
           <span>⚡ Instant ZIP delivery</span>
@@ -544,7 +546,7 @@ footer {
       </div>
       <div class="policy-box">
         <h4>Privacy &amp; Affiliate Disclosure</h4>
-        Email subscriptions are managed via EmailOctopus; you can unsubscribe in one click from any email. QuickStack Media may earn an affiliate commission when you sign up through partner links (Hostinger, Make.com, CustomGPT.ai) in our calculators and benchmarks at no extra cost to you.
+        Email subscriptions are managed via EmailOctopus; you can unsubscribe in one click from any email. QuickStack Media may earn an affiliate commission when you sign up through partner links (Hostinger, Make, CustomGPT.ai) in our calculators and benchmarks at no extra cost to you.
       </div>
     </div>
   </section>
@@ -703,7 +705,9 @@ function updateSizer() {
   document.getElementById("renewalAnnual").textContent = fmtUSD(displayRenewalMo * 12) + "/yr";
 
   let verdict = `<strong>Sizing Verdict (${stack.name}):</strong> Modeled peak load is <strong>${rawRam.toFixed(1)} GB RAM</strong>. `;
-  if (overKvm8) {
+  if (stackKey === "managed_openclaw") {
+    verdict += `Note: Hostinger's turnkey Managed OpenClaw starts at $4.99–$5.99/mo (25 GB NVMe cap, zero root/SSH). For multi-worker loads or local pgvector, switch to self-hosted <strong>${overKvm8 ? "2× KVM 8" : tier.id}</strong> (pricing shown above).`;
+  } else if (overKvm8) {
     verdict += `This exceeds a single 32 GB node — split queues across <strong>2× Hostinger KVM 8</strong> nodes (one DB/Redis/control plane, one worker pool).`;
   } else if (tier.id === "KVM 8") {
     verdict += `<strong>Hostinger KVM 8 (32 GB RAM / 8 vCPU)</strong> prevents OOM kills across concurrent workers${usePgvector ? " + local pgvector HNSW indexes" : ""}.`;
